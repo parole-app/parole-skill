@@ -1,0 +1,27 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "Short French dialogues: at the bakery",
+    "description": "Short everyday dialogues to read and listen to, with full translations.",
+    "practiceMode": "listening",
+    "category": [["daily"]],
+    "tags": ["Dialogues", "A2"]
+  },
+  "cards": [
+    {
+      "zh": "– Good morning, madam. What would you like?\n– Good morning. A traditional baguette, please, and two croissants.\n– Here you are. Will that be all?\n– Yes, that's all, thanks. How much is it?\n– That's four euros twenty.",
+      "fr": "– Bonjour madame, qu'est-ce qu'il vous faut ?\n– Bonjour. Une baguette tradition, s'il vous plaît, et deux croissants.\n– Voilà. Avec ceci ?\n– Ce sera tout, merci. Je vous dois combien ?\n– Ça fait quatre euros vingt.",
+      "group": "Buying bread",
+      "note": "Qu'est-ce qu'il vous faut ?: what do you need? A common way for shopkeepers to start.\nAvec ceci ?: anything else? Heard in almost every shop.\nCe sera tout: that's all.\nJe vous dois combien ?: how much do I owe you?",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "fr" }
+    },
+    {
+      "zh": "– Do you still have any chocolate croissants?\n– Sorry, there are none left. They'll come out of the oven in ten minutes.\n– Never mind, I'll take an apple turnover instead.\n– Very good. Do you want a bag?\n– No thanks, I've got my own.",
+      "fr": "– Il vous reste des pains au chocolat ?\n– Désolée, il n'y en a plus. Ils sortent du four dans dix minutes.\n– Tant pis, je vais prendre un chausson aux pommes à la place.\n– Très bien. Je vous mets un sac ?\n– Non merci, j'ai le mien.",
+      "group": "Buying bread",
+      "note": "Il vous reste… ?: do you have any … left?\nIl n'y en a plus: there are none left.\nTant pis: never mind / too bad.\nÀ la place: instead.",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "fr" }
+    }
+  ]
+}

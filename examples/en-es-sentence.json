@@ -1,0 +1,41 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "Spanish for the doctor's office",
+    "description": "Sentences for describing symptoms and making an appointment.",
+    "practiceMode": "sentence",
+    "category": [["health"]],
+    "tags": ["Health", "A2"]
+  },
+  "cards": [
+    {
+      "zh": "I'd like to make an appointment with the doctor.",
+      "fr": "Quisiera pedir cita con el médico.",
+      "group": "Making an appointment",
+      "note": "Pedir cita is the usual way to say 'make an appointment'. Quisiera is softer and more polite than quiero.",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "es" }
+    },
+    {
+      "zh": "I've had a headache since yesterday.",
+      "fr": "Me duele la cabeza desde ayer.",
+      "group": "Describing symptoms",
+      "note": "Doler works like gustar: the body part is the subject (me duele la cabeza, me duelen los pies). Use the article, not a possessive: la cabeza, not mi cabeza.",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "es" }
+    },
+    {
+      "zh": "I'm allergic to penicillin.",
+      "fr": "Soy alérgico a la penicilina.",
+      "group": "Describing symptoms",
+      "note": "Use ser for a permanent condition. A woman says alérgica.",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "es" }
+    },
+    {
+      "zh": "How many times a day should I take it?",
+      "fr": "¿Cuántas veces al día tengo que tomarlo?",
+      "group": "Medicine",
+      "note": "Al día means 'per day'. The pronoun lo can go at the end (tomarlo) or before the verb (lo tengo que tomar).",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "es" }
+    }
+  ]
+}

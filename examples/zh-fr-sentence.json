@@ -1,0 +1,48 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "法语租房常用句",
+    "description": "找房、看房和与房东沟通时常用的句子。",
+    "practiceMode": "sentence",
+    "category": [["daily"]],
+    "tags": ["租房", "A2"]
+  },
+  "cards": [
+    {
+      "zh": "（打电话给房东）我打电话是想问一下那套公寓。",
+      "fr": "Je vous appelle au sujet de l'appartement.",
+      "group": "联系房东",
+      "note": "au sujet de + 名词：关于……，比 pour parler de 更简洁，打电话或写邮件开头常用。",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
+    },
+    {
+      "zh": "公寓还空着吗？",
+      "fr": "L'appartement est-il toujours disponible ?",
+      "group": "联系房东",
+      "note": "toujours 在这里是“仍然”。口语也可以说 L'appartement est toujours disponible ? 用升调表示疑问。",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
+    },
+    {
+      "zh": "房租包括水电费吗？",
+      "fr": "Est-ce que les charges sont comprises dans le loyer ?",
+      "group": "房租和费用",
+      "note": "les charges 指物业、水费等附加费用；“包水电”常说 charges comprises（CC），不包则是 hors charges（HC）。",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
+    },
+    {
+      "zh": "押金是多少？",
+      "fr": "Quel est le montant du dépôt de garantie ?",
+      "group": "房租和费用",
+      "note": "押金的正式说法是 le dépôt de garantie，口语也常说 la caution。",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
+    },
+    {
+      "zh": "（礼貌地）我可以这周六来看房吗？",
+      "fr": "Est-ce que je pourrais visiter l'appartement ce samedi ?",
+      "group": "看房",
+      "note": "条件式 pourrais 让请求更礼貌；visiter 用于看房，不用 voir。",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
+    }
+  ]
+}
