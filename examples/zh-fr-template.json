@@ -1,0 +1,82 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "法语厨房词汇（拼写练习）",
+    "description": "看中文意思和阴阳性，拼写法语单词，背面有朗读、例句和搭配。",
+    "practiceMode": "sentence",
+    "category": [["daily"]],
+    "tags": ["词汇", "A1"],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "拼写单词",
+      "language": "fr",
+      "fields": [
+        { "id": "meaning", "label": "中文意思", "type": "text", "required": true, "source": "zh" },
+        { "id": "word", "label": "法语单词", "type": "text", "required": true, "source": "fr" },
+        { "id": "gender", "label": "阴阳性", "type": "text", "required": true },
+        { "id": "example", "label": "例句", "type": "text", "required": false },
+        { "id": "collocations", "label": "常用搭配", "type": "list", "required": false }
+      ],
+      "front": {
+        "root": "front",
+        "elements": {
+          "front": { "type": "Stack", "props": { "gap": "md", "align": "center" }, "children": ["meaning", "gender", "input"] },
+          "meaning": { "type": "Text", "props": { "value": { "$state": "/card/meaning" }, "variant": "title", "align": "center" }, "children": [] },
+          "gender": { "type": "Badge", "props": { "value": { "$state": "/card/gender" }, "tone": "accent" }, "children": [] },
+          "input": { "type": "TextInput", "props": { "answer": { "$state": "/card/word" }, "placeholder": "拼写法语单词" }, "children": [] }
+        }
+      },
+      "back": {
+        "root": "back",
+        "elements": {
+          "back": { "type": "Stack", "props": { "gap": "md" }, "children": ["head", "example", "collocations"] },
+          "head": { "type": "Columns", "props": { "gap": "sm" }, "children": ["word", "speak"] },
+          "word": { "type": "Text", "props": { "value": { "$state": "/card/word" }, "variant": "title" }, "children": [] },
+          "speak": { "type": "Speak", "props": { "value": { "$state": "/card/word" } }, "children": [] },
+          "example": { "type": "Callout", "props": { "value": { "$state": "/card/example" }, "title": "例句", "tone": "tip" }, "children": [] },
+          "collocations": { "type": "List", "props": { "items": { "$state": "/card/collocations" }, "title": "常用搭配" }, "children": [] }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "锅",
+      "fr": "casserole",
+      "group": "厨具",
+      "note": "",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" },
+      "fields": {
+        "gender": "阴性",
+        "example": "Fais chauffer l'eau dans une casserole.",
+        "collocations": ["une casserole d'eau", "sortir une casserole"]
+      }
+    },
+    {
+      "zh": "冰箱",
+      "fr": "frigo",
+      "group": "电器",
+      "note": "",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" },
+      "fields": {
+        "gender": "阳性",
+        "example": "Il n'y a plus de lait dans le frigo.",
+        "collocations": ["mettre au frigo", "vider le frigo"]
+      }
+    },
+    {
+      "zh": "勺子",
+      "fr": "cuillère",
+      "group": "餐具",
+      "note": "",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" },
+      "fields": {
+        "gender": "阴性",
+        "example": "Tu peux me passer une cuillère ?",
+        "collocations": ["une cuillère à soupe", "une petite cuillère"]
+      }
+    }
+  ]
+}

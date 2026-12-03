@@ -1,0 +1,81 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "Passé composé: avoir or être",
+    "description": "Fill in the auxiliary and the past participle. A hint is one tap away; the back reads the sentence aloud and explains any word you tap.",
+    "practiceMode": "sentence",
+    "category": [["basic", "conjugation"]],
+    "tags": ["passé composé", "A2"],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "Several blanks with a hint",
+      "language": "fr",
+      "fields": [
+        { "id": "meaning", "label": "Meaning", "type": "text", "required": true, "source": "zh" },
+        { "id": "sentence", "label": "French sentence", "type": "text", "required": true, "source": "fr" },
+        { "id": "blanks", "label": "Blanks", "type": "list", "required": true },
+        { "id": "hint", "label": "Hint", "type": "text", "required": false },
+        { "id": "rule", "label": "Rule", "type": "text", "required": false }
+      ],
+      "front": {
+        "root": "front",
+        "elements": {
+          "front": { "type": "Stack", "props": { "gap": "md" }, "children": ["meaning", "cloze", "hint"] },
+          "meaning": { "type": "Text", "props": { "value": { "$state": "/card/meaning" }, "variant": "subtitle" }, "children": [] },
+          "cloze": { "type": "Cloze", "props": { "sentence": { "$state": "/card/sentence" }, "answer": { "$state": "/card/sentence" }, "blanks": { "$state": "/card/blanks" } }, "children": [] },
+          "hint": { "type": "Reveal", "props": { "value": { "$state": "/card/hint" }, "label": "Show a hint", "tone": "tip" }, "children": [] }
+        }
+      },
+      "back": {
+        "root": "back",
+        "elements": {
+          "back": { "type": "Stack", "props": { "gap": "md" }, "children": ["head", "rule"] },
+          "head": { "type": "Columns", "props": { "gap": "sm" }, "children": ["sentence", "speak"] },
+          "sentence": { "type": "Text", "props": { "value": { "$state": "/card/sentence" }, "variant": "subtitle", "lookup": true }, "children": [] },
+          "speak": { "type": "Speak", "props": { "value": { "$state": "/card/sentence" } }, "children": [] },
+          "rule": { "type": "Callout", "props": { "value": { "$state": "/card/rule" }, "title": "Why", "tone": "info" }, "children": [] }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "We went to the cinema yesterday.",
+      "fr": "Nous sommes allés au cinéma hier.",
+      "group": "être",
+      "note": "",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "fr" },
+      "fields": {
+        "blanks": ["sommes", "allés"],
+        "hint": "aller is a verb of movement.",
+        "rule": "Verbs of movement such as aller take être, and the participle agrees with the subject: nous → allés."
+      }
+    },
+    {
+      "zh": "She has finished her homework.",
+      "fr": "Elle a fini ses devoirs.",
+      "group": "avoir",
+      "note": "",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "fr" },
+      "fields": {
+        "blanks": ["a", "fini"],
+        "hint": "Most verbs use avoir.",
+        "rule": "finir takes avoir. With avoir, the participle does not agree with the subject."
+      }
+    },
+    {
+      "zh": "They woke up late.",
+      "fr": "Ils se sont réveillés tard.",
+      "group": "être",
+      "note": "",
+      "languages": { "sourceLanguage": "en", "targetLanguage": "fr" },
+      "fields": {
+        "blanks": ["sont", "réveillés"],
+        "hint": "se réveiller is a reflexive verb.",
+        "rule": "Reflexive verbs always take être; here the participle agrees with ils."
+      }
+    }
+  ]
+}
