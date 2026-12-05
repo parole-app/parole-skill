@@ -1,0 +1,257 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "在句子里练变位",
+    "description": "在句子里练变位。示例内容可替换为自己的学习材料。",
+    "practiceMode": "sentence",
+    "category": [
+      [
+        "daily"
+      ]
+    ],
+    "tags": [
+      "A2",
+      "变位",
+      "填空"
+    ],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "在句子里练变位",
+      "language": "fr",
+      "fields": [
+        {
+          "id": "meaning",
+          "label": "中文",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "法语",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "rule",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "blanks",
+          "label": "填空",
+          "type": "list",
+          "required": true
+        },
+        {
+          "id": "hint",
+          "label": "提示",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "examples",
+          "label": "例句",
+          "type": "list",
+          "required": true
+        },
+        {
+          "id": "translations",
+          "label": "译文",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "meaning",
+              "cloze",
+              "hint"
+            ]
+          },
+          "meaning": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/meaning"
+              },
+              "variant": "subtitle"
+            },
+            "children": []
+          },
+          "cloze": {
+            "type": "Cloze",
+            "props": {
+              "sentence": {
+                "$state": "/card/answer"
+              },
+              "answer": {
+                "$state": "/card/answer"
+              },
+              "blanks": {
+                "$state": "/card/blanks"
+              }
+            },
+            "children": []
+          },
+          "hint": {
+            "type": "Reveal",
+            "props": {
+              "value": {
+                "$state": "/card/hint"
+              },
+              "label": "提示"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "rule",
+              "examples"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "variant": "title",
+              "align": "center",
+              "lookup": true
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "听发音"
+            },
+            "children": []
+          },
+          "rule": {
+            "type": "Callout",
+            "props": {
+              "value": {
+                "$state": "/card/rule"
+              },
+              "title": "用法",
+              "tone": "tip"
+            },
+            "children": []
+          },
+          "examples": {
+            "type": "Examples",
+            "props": {
+              "items": {
+                "$state": "/card/examples"
+              },
+              "translations": {
+                "$state": "/card/translations"
+              },
+              "speak": true,
+              "style": "quote",
+              "title": "再看一句"
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "用现在时填写动词。（我们说法语，你们结束课程。）",
+      "fr": "Nous parlons français et vous finissez le cours.",
+      "group": "在句子里练变位",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "blanks": [
+          "parlons",
+          "finissez"
+        ],
+        "hint": "主语分别是 nous 和 vous；动词原形是 parler 和 finir。",
+        "rule": "parler 的 nous 形式以 -ons 结尾；finir 的 vous 形式是 finissez。",
+        "examples": [
+          "Nous parlons avec le professeur."
+        ],
+        "translations": [
+          "我们和老师说话。"
+        ]
+      }
+    },
+    {
+      "zh": "用复合过去时填写。（昨天，她去了学校。）",
+      "fr": "Hier, elle est allée à l'école.",
+      "group": "在句子里练变位",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "blanks": [
+          "est",
+          "allée"
+        ],
+        "hint": "aller 的复合过去时使用 être，过去分词要与主语一致。",
+        "rule": "elle 是阴性单数，所以使用 est allée；allée 的末尾保留 e。",
+        "examples": [
+          "Il est allé au marché."
+        ],
+        "translations": [
+          "他去了市场。"
+        ]
+      }
+    },
+    {
+      "zh": "用现在时填写否定句。（我不明白这个问题。）",
+      "fr": "Je ne comprends pas cette question.",
+      "group": "在句子里练变位",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "blanks": [
+          "comprends"
+        ],
+        "hint": "主语是 je，动词原形是 comprendre。",
+        "rule": "comprendre 的 je 形式是 comprends；否定结构是 ne + 动词 + pas。",
+        "examples": [
+          "Tu comprends la consigne ?"
+        ],
+        "translations": [
+          "你明白题目要求吗？"
+        ]
+      }
+    }
+  ]
+}

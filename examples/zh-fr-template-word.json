@@ -1,0 +1,405 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "法语名词（丰富词汇卡）",
+    "description": "正面看中文拼写法语；背面按每个词的阴阳性分色，附发音、单复数和例句。",
+    "practiceMode": "sentence",
+    "category": [
+      [
+        "daily"
+      ]
+    ],
+    "tags": [
+      "词汇",
+      "阴性名词",
+      "A1"
+    ],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "分色名词卡",
+      "language": "fr",
+      "fields": [
+        {
+          "id": "meaning",
+          "label": "中文意思",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "word",
+          "label": "法语单词",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "article",
+          "label": "冠词",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "gender",
+          "label": "阴阳性",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "ipa",
+          "label": "音标",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "plural",
+          "label": "复数",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "ex",
+          "label": "例句",
+          "type": "list",
+          "required": true
+        },
+        {
+          "id": "tr",
+          "label": "例句翻译",
+          "type": "list",
+          "required": true
+        },
+        {
+          "id": "display",
+          "label": "分色词头",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "front",
+        "elements": {
+          "front": {
+            "type": "Stack",
+            "props": {
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "meaning",
+              "gender",
+              "input"
+            ]
+          },
+          "meaning": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/meaning"
+              },
+              "variant": "title",
+              "align": "center"
+            },
+            "children": []
+          },
+          "gender": {
+            "type": "Badge",
+            "props": {
+              "value": {
+                "$state": "/card/gender"
+              },
+              "tone": "accent"
+            },
+            "children": []
+          },
+          "input": {
+            "type": "TextInput",
+            "props": {
+              "answer": {
+                "$state": "/card/word"
+              },
+              "placeholder": "拼写法语单词"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "back",
+        "elements": {
+          "back": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "head",
+              "ipa_line",
+              "rule",
+              "defbox",
+              "ex"
+            ]
+          },
+          "head": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/display"
+              },
+              "rich": true,
+              "variant": "title",
+              "align": "center"
+            },
+            "children": []
+          },
+          "word": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/word"
+              },
+              "weight": "semibold"
+            },
+            "children": []
+          },
+          "ipa_line": {
+            "type": "Inline",
+            "props": {
+              "gap": "xs",
+              "align": "center",
+              "justify": "center"
+            },
+            "children": [
+              "ipa",
+              "speak"
+            ]
+          },
+          "ipa": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/ipa"
+              },
+              "font": "phonetic",
+              "tone": "muted"
+            },
+            "children": []
+          },
+          "speak": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/word"
+              },
+              "variant": "icon"
+            },
+            "children": []
+          },
+          "rule": {
+            "type": "Text",
+            "props": {
+              "value": "冠词和名词一起记，复数形式与例句放在下面。",
+              "rich": true,
+              "variant": "caption",
+              "tone": "muted",
+              "align": "center"
+            },
+            "children": []
+          },
+          "defbox": {
+            "type": "Box",
+            "props": {
+              "background": "subtle",
+              "radius": "lg",
+              "padding": "lg",
+              "gap": "sm"
+            },
+            "children": [
+              "glabel",
+              "word",
+              "plural_line",
+              "mean"
+            ]
+          },
+          "glabel": {
+            "type": "Badge",
+            "props": {
+              "value": {
+                "$state": "/card/gender"
+              },
+              "tone": "accent"
+            },
+            "children": []
+          },
+          "plural_line": {
+            "type": "Inline",
+            "props": {
+              "gap": "sm",
+              "align": "baseline"
+            },
+            "children": [
+              "pl1",
+              "pl2",
+              "speak_pl"
+            ]
+          },
+          "pl1": {
+            "type": "Text",
+            "props": {
+              "value": "复数",
+              "variant": "caption",
+              "tone": "muted"
+            },
+            "children": []
+          },
+          "pl2": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/plural"
+              },
+              "weight": "semibold"
+            },
+            "children": []
+          },
+          "speak_pl": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/plural"
+              },
+              "variant": "icon"
+            },
+            "children": []
+          },
+          "mean": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/meaning"
+              },
+              "variant": "title"
+            },
+            "children": []
+          },
+          "ex": {
+            "type": "Examples",
+            "props": {
+              "items": {
+                "$state": "/card/ex"
+              },
+              "translations": {
+                "$state": "/card/tr"
+              },
+              "highlight": {
+                "$state": "/card/word"
+              },
+              "speak": true,
+              "style": "quote",
+              "title": "例句"
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "房子；家",
+      "fr": "maison",
+      "group": "居住",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "article": "la",
+        "gender": "名词 · 阴性",
+        "ipa": "/mɛ.zɔ̃/",
+        "plural": "les maisons",
+        "ex": [
+          "Après dix ans en appartement, nous avons enfin acheté une maison en banlieue.",
+          "Je rentre à la maison vers dix-huit heures."
+        ],
+        "tr": [
+          "在公寓住了十年之后，我们终于在郊区买了一栋房子。",
+          "我六点左右回到家。"
+        ],
+        "display": "[[la|feminine-soft]] [[**maison**|feminine]]"
+      }
+    },
+    {
+      "zh": "勺子",
+      "fr": "cuillère",
+      "group": "餐具",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "article": "la",
+        "gender": "名词 · 阴性",
+        "ipa": "/kɥi.jɛʁ/",
+        "plural": "les cuillères",
+        "ex": [
+          "Tu peux me passer une cuillère ?",
+          "Il faut une cuillère pour mélanger la soupe."
+        ],
+        "tr": [
+          "你能递给我一把勺子吗？",
+          "搅拌汤需要一把勺子。"
+        ],
+        "display": "[[la|feminine-soft]] [[**cuillère**|feminine]]"
+      }
+    },
+    {
+      "zh": "带柄深锅；炖锅",
+      "fr": "casserole",
+      "group": "厨具",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "article": "la",
+        "gender": "名词 · 阴性",
+        "ipa": "/ka.sʁɔl/",
+        "plural": "les casseroles",
+        "ex": [
+          "Fais chauffer l'eau dans une casserole.",
+          "Cette casserole va au four."
+        ],
+        "tr": [
+          "在深锅里把水烧热。",
+          "这口锅可以进烤箱。"
+        ],
+        "display": "[[la|feminine-soft]] [[**casserole**|feminine]]"
+      }
+    },
+    {
+      "zh": "花园",
+      "fr": "jardin",
+      "group": "居住",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "article": "le",
+        "gender": "名词 · 阳性",
+        "ipa": "/ʒaʁ.dɛ̃/",
+        "plural": "les jardins",
+        "ex": [
+          "Les enfants jouent dans le jardin."
+        ],
+        "tr": [
+          "孩子们在花园里玩。"
+        ],
+        "display": "[[le|masculine-soft]] [[**jardin**|masculine]]"
+      }
+    }
+  ]
+}

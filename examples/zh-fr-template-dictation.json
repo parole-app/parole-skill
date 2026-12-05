@@ -1,0 +1,201 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "听写与跟读",
+    "description": "听写与跟读。示例内容可替换为自己的学习材料。",
+    "practiceMode": "sentence",
+    "category": [
+      [
+        "daily"
+      ]
+    ],
+    "tags": [
+      "A2",
+      "听写",
+      "跟读"
+    ],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "听写与跟读",
+      "language": "fr",
+      "fields": [
+        {
+          "id": "meaning",
+          "label": "中文",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "法语",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "rule",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "title",
+              "audio",
+              "hint",
+              "input"
+            ]
+          },
+          "title": {
+            "type": "Text",
+            "props": {
+              "value": "听音，写出这句法语",
+              "variant": "subtitle",
+              "align": "center"
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "播放"
+            },
+            "children": []
+          },
+          "hint": {
+            "type": "Reveal",
+            "props": {
+              "value": "可以重复播放，注意重音符号和句末标点。",
+              "label": "提示"
+            },
+            "children": []
+          },
+          "input": {
+            "type": "TextInput",
+            "props": {
+              "answer": {
+                "$state": "/card/answer"
+              },
+              "placeholder": "输入听到的法语"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "meaning",
+              "rule",
+              "record"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "variant": "title",
+              "align": "center",
+              "lookup": true
+            },
+            "children": []
+          },
+          "meaning": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/meaning"
+              },
+              "tone": "muted"
+            },
+            "children": []
+          },
+          "rule": {
+            "type": "Callout",
+            "props": {
+              "value": {
+                "$state": "/card/rule"
+              },
+              "title": "用法",
+              "tone": "tip"
+            },
+            "children": []
+          },
+          "record": {
+            "type": "Record",
+            "props": {
+              "model": {
+                "$state": "/card/answer"
+              },
+              "maxSeconds": "20",
+              "label": "录一遍对比"
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "我想预约。",
+      "fr": "Je voudrais prendre rendez-vous.",
+      "group": "听写与跟读",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "rule": "Je voudrais + 动词原形，用于礼貌地表达愿望。"
+      }
+    },
+    {
+      "zh": "房租包括杂费吗？",
+      "fr": "Les charges sont-elles comprises ?",
+      "group": "听写与跟读",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "rule": "sont-elles 是倒装问句；comprises 和阴性复数 charges 一致。"
+      }
+    },
+    {
+      "zh": "您能再说一遍吗？",
+      "fr": "Pourriez-vous répéter ?",
+      "group": "听写与跟读",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "rule": "Pourriez-vous + 动词原形，用条件式礼貌地提出请求。"
+      }
+    }
+  ]
+}

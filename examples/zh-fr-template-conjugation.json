@@ -1,0 +1,58 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "法语动词现在时变位（表格卡）",
+    "description": "正面是不定式和中文，背面是现在时变位表：表头、词尾加粗、隔行底色。",
+    "practiceMode": "sentence",
+    "category": [["basic", "conjugation"]],
+    "tags": ["动词变位", "现在时", "A1"],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "现在时变位表",
+      "language": "fr",
+      "fields": [
+        { "id": "meaning", "label": "中文", "type": "text", "required": true, "source": "zh" },
+        { "id": "word", "label": "不定式", "type": "text", "required": true, "source": "fr" },
+        { "id": "conj", "label": "变位", "type": "list", "required": true }
+      ],
+      "front": {
+        "root": "front",
+        "elements": {
+          "front": { "type": "Stack", "props": { "gap": "md", "align": "center" }, "children": ["meaning", "ask"] },
+          "meaning": { "type": "Text", "props": { "value": { "$state": "/card/meaning" }, "variant": "title", "align": "center" }, "children": [] },
+          "ask": { "type": "Text", "props": { "value": "想想它的现在时怎么变", "tone": "muted", "align": "center" }, "children": [] }
+        }
+      },
+      "back": {
+        "root": "back",
+        "elements": {
+          "back": { "type": "Stack", "props": { "gap": "md" }, "children": ["title", "table"] },
+          "title": { "type": "Text", "props": { "value": { "$state": "/card/word" }, "variant": "subtitle", "align": "center" }, "children": [] },
+          "table": { "type": "Table", "props": { "rows": { "$state": "/card/conj" }, "header": true, "rich": true, "striped": true, "columns": "equal", "title": "现在时" }, "children": [] }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "说",
+      "fr": "parler",
+      "group": "-er 动词",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" },
+      "fields": {
+        "conj": ["人称|变位", "je|parl**e**", "tu|parl**es**", "il/elle|parl**e**", "nous|parl**ons**", "vous|parl**ez**", "ils/elles|parl**ent**"]
+      }
+    },
+    {
+      "zh": "结束",
+      "fr": "finir",
+      "group": "-ir 动词",
+      "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" },
+      "fields": {
+        "conj": ["人称|变位", "je|fin**is**", "tu|fin**is**", "il/elle|fin**it**", "nous|fin**issons**", "vous|fin**issez**", "ils/elles|fin**issent**"]
+      }
+    }
+  ]
+}

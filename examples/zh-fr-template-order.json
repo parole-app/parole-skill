@@ -1,0 +1,167 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "法语语序练习（连词成句）",
+    "description": "看中文，把打乱的词按正确语序点选成句，练代词位置和否定结构。",
+    "practiceMode": "sentence",
+    "category": [
+      [
+        "basic",
+        "pronouns"
+      ]
+    ],
+    "tags": [
+      "语序",
+      "代词",
+      "否定",
+      "A2"
+    ],
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "name": "连词成句",
+      "language": "fr",
+      "fields": [
+        {
+          "id": "meaning",
+          "label": "中文",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "word",
+          "label": "法语句子",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "chunks",
+          "label": "词块",
+          "type": "list",
+          "required": true
+        },
+        {
+          "id": "rule",
+          "label": "语序说明",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "front",
+        "elements": {
+          "front": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "meaning",
+              "order"
+            ]
+          },
+          "meaning": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/meaning"
+              },
+              "variant": "title",
+              "align": "center"
+            },
+            "children": []
+          },
+          "order": {
+            "type": "Order",
+            "props": {
+              "chunks": {
+                "$state": "/card/chunks"
+              },
+              "hint": "按顺序点选下面的词"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "back",
+        "elements": {
+          "back": {
+            "type": "Stack",
+            "props": {
+              "gap": "sm"
+            },
+            "children": [
+              "word",
+              "note"
+            ]
+          },
+          "word": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/word"
+              },
+              "variant": "title",
+              "lookup": true
+            },
+            "children": []
+          },
+          "note": {
+            "type": "Callout",
+            "props": {
+              "value": {
+                "$state": "/card/rule"
+              },
+              "title": "语序",
+              "tone": "tip"
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "zh": "我看不见他。",
+      "fr": "Je ne le vois pas",
+      "group": "代词位置",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "chunks": [
+          "Je",
+          "ne",
+          "le",
+          "vois",
+          "pas"
+        ],
+        "rule": "宾语代词 le 放在动词 vois 前，否定结构 ne…pas 包围代词和动词。"
+      }
+    },
+    {
+      "zh": "你还想要一些吗？",
+      "fr": "Tu en veux encore",
+      "group": "en 的位置",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "fr"
+      },
+      "fields": {
+        "chunks": [
+          "Tu",
+          "en",
+          "veux",
+          "encore"
+        ],
+        "rule": "en 代替已提到的事物或数量，放在动词 veux 前；encore 表示还、再。"
+      }
+    }
+  ]
+}

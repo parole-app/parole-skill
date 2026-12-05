@@ -180,73 +180,11 @@ Use a template when the material has more structure than a prompt and an answer,
 
 Limits of this version: only with `practiceMode: "sentence"`; the template cannot be changed after import; a handout with a template cannot be published, downloaded or updated from a file.
 
-### Where it goes
+**Before writing a `cardTemplate`, read [template.md](template.md).** That file is the full reference: where the template goes, its shape, how values bind, every building block (`Stack`, `Columns`, `Text`, `Callout`, `Badge`, `List`, `Speak`, `Reveal`, `Divider`, `TextInput`, `Cloze`, `Choice`, `Icon`, `Inline`, `Box`, `Examples`, `Table`, `Order`, `Record`), the rich-text marks, the colour palette, the validation rules, and how import errors are reported. Put the finished template in `handout.cardTemplate`; values that are not `zh` or `fr` go in each card's `fields`.
 
-Put `cardTemplate` inside `handout`. Values that are not `zh` or `fr` go in each card's `fields` object:
+For choosing an exercise and arranging the card, read [design.md](design.md). It maps familiar material (word lists, class notes, mistakes, transcripts) to working recipes, with complete importable examples. Choose the exercise for the skill being practised, then choose the components. A request for attractive or interactive cards is a request for a useful layout and practice, not for decorative labels or more instructions.
 
-```json
-"handout": { "...": "...", "practiceMode": "sentence", "cardTemplate": { ... } },
-"cards": [ { "zh": "...", "fr": "...", "group": "...", "languages": { ... }, "fields": { "gender": "阴性", "examples": ["...", "..."] } } ]
-```
-
-### The template
-
-```json
-{
-  "format": "parole-card-template",
-  "version": 1,
-  "name": "Spell the word",
-  "language": "fr",
-  "fields": [ ... ],
-  "front": { "root": "...", "elements": { ... } },
-  "back": { "root": "...", "elements": { ... } }
-}
-```
-
-- `name`: up to 60 characters. `language`: the targetLanguage code; read-aloud uses it.
-- `fields`: 2 to 12 fields, each `{ "id", "label", "type", "required", "source"? }`.
-  - `id`: lower_snake_case, starts with a letter, up to 40 characters, unique.
-  - `label`: 1–60 characters, in sourceLanguage.
-  - `type`: `"text"` or `"list"`. `required`: `true` or `false`.
-  - Exactly one field has `"source": "zh"` and exactly one has `"source": "fr"`; both are required text fields. Their values come from the card's `zh` and `fr`. Every other field has no `source`, and its value goes in the card's `fields`.
-- `front` and `back`: a tree of elements. `root` is the id of the top element. `elements` maps ids (lower_snake_case) to `{ "type", "props", "children" }`; `children` is a list of element ids, `[]` when empty.
-
-### Binding values
-
-A prop shows a card's value with `{ "$state": "/card/<fieldId>" }`. Text props may also be a fixed string of 1–200 characters, the same on every card. Props named `items` and `options` need a list field; all other bindings need a text field.
-
-### Building blocks
-
-| Type | Props | Notes |
-|---|---|---|
-| `Stack` | `gap`: sm, md, lg; `align`: start, center | Vertical group. Up to 12 children. |
-| `Columns` | `gap`: sm, md, lg | Side by side. 2 or 3 children. |
-| `Text` | `value` (required); `variant`: title, subtitle, body, caption, phonetic; `size`: sm, md, lg, xl; `tone`: default, accent, muted, success; `align`: start, center; `lookup`: true or false | `phonetic` uses a font for IPA. With `lookup: true` the learner can tap a word to see its meaning; use it for text in `language`. |
-| `Callout` | `value` (required); `title` (1–60 characters); `tone`: info, tip, warning | A highlighted box, for example for a rule or an example. |
-| `Badge` | `value` (required); `tone`: default, accent, success | A short label, such as gender or level. |
-| `List` | `items` (required, list field); `title` | A bulleted list. |
-| `Speak` | `value` (required, a binding); `label` (1–60 characters) | A button that reads the value aloud in `language`, with Parole's read-aloud voice. |
-| `Reveal` | `value` (required); `label` (1–60 characters); `tone`: info, tip | A button that shows the value when tapped, such as a hint on the front. Hidden until tapped. |
-| `Divider` | none | A line. |
-| `TextInput` | `answer` (required, the `fr` field); `placeholder` (1–60 characters) | The learner types the answer. |
-| `Cloze` | `sentence` (required text field); `answer` (required, the `fr` field); `blanks` (a required list field) | Without `blanks`: one blank, the answer. It must appear in the sentence exactly, as whole words; its first occurrence becomes the blank. With `blanks`: each item is one blank, so a sentence can have several. `sentence` may then be the `fr` field itself. Every item must appear in the sentence exactly, as whole words, and items must not overlap; the learner fills them in sentence order, and an item listed twice blanks its next occurrence. |
-| `Choice` | `options` (required list field); `answer` (required, the `fr` field) | 2 to 6 different options; one is exactly the answer. |
-
-All props are optional unless marked required. Any other prop or type makes the template invalid. There is no HTML, styling, link, image, script or event.
-
-### Rules
-
-- Only `Stack` and `Columns` have children. Each element is used once and is reachable from `root`. At most 30 elements per side, nested at most 5 deep.
-- The front has at most one answer block (`TextInput`, `Cloze` or `Choice`), and the back has none. Without an answer block, the learner flips the card and rates themselves.
-- The front must not show the `fr` field (only `Speak` may read it, for dictation). The back must show the `fr` field.
-- Answers are compared after ignoring letter case, extra spaces and the style of apostrophes. Accents and punctuation must match, so keep the `fr` answer short for `TextInput`.
-- Card values: text up to 2000 characters; lists up to 8 non-empty items of up to 300 characters. Every required field has a value on every card.
-
-### Checking it
-
-When the user imports the file, Parole checks the template with the same rules as its server and shows a preview of the first card. If something is wrong, it lists each problem as a JSON path and a reason, for example `/handout/cardTemplate/front/elements/meaning/props/value: shows the answer on the front`. When the user sends you such a list, fix exactly those places and return the whole file again.
-
-See `examples/zh-fr-template.json` and `examples/en-fr-template-cloze.json` for complete handouts with a template.
+Keep learner-facing copy short: the actual question, a helpful hint when needed, and a specific explanation after answering. Do not print component names, model names, JSON, rendering details or how the card was generated on the cards. In contrast to ordinary sentence practice, template answers use the exact comparison rules in template.md; never promise semantic grading, speech scoring or random exercise switching for templates.
 
 ## Examples
 
@@ -256,4 +194,10 @@ Complete examples are in the `examples` folder:
 - `examples/en-fr-listening.json`: English → French, `listening` mode
 - `examples/en-es-sentence.json`: English → Spanish, `sentence` mode
 - `examples/zh-fr-template.json`: Chinese → French, `sentence` mode with a `cardTemplate` (spelling cards with gender, read-aloud, an example and collocations)
+- `examples/zh-fr-template-word.json`: Chinese → French, `sentence` mode with a rich `cardTemplate` (a vocabulary card: colour-coded headword via `rich` text, `Inline` row with an `icon` `Speak`, IPa, a `Box` panel, and `Examples` with a highlighted keyword and per-line audio)
+- `examples/zh-fr-template-conjugation.json`: Chinese → French, `sentence` mode with a `cardTemplate` (a `Table` of present-tense conjugations with a header row, `|`-split cells, `rich`-bolded endings and striped rows)
+- `examples/zh-fr-template-order.json`: Chinese → French, `sentence` mode with a `cardTemplate` (an `Order` card: tap shuffled chunks back into the correct sentence, graded)
 - `examples/en-fr-template-cloze.json`: English → French, `sentence` mode with a `cardTemplate` (several blanks per sentence, a hint behind `Reveal`, tap-to-look-up words on the back)
+- `examples/zh-fr-template-dictation.json`: listen and type a short sentence; replay, a hidden hint and optional recording on the back for self-comparison
+- `examples/zh-fr-template-contrast.json`: choose an expression for a specific situation; compare alternatives in a table after answering
+- `examples/zh-fr-template-context.json`: fill conjugation blanks in context, then read a card-specific explanation and example
