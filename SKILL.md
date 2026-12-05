@@ -164,7 +164,7 @@ Exams (every prefix is also valid, such as `["exam"]` or `["exam","tcf"]`):
 - Every card has non-empty `zh`, `fr` and `group`, and the same `languages` as the rest of the handout unless the user asked for a mix.
 - Any `priority` is a whole number from 0 to 100, and only cards that really stand out have one.
 - There are no placeholders, ellipses or empty values.
-- Do not add `id`, `origin`, learning progress, HTML, scripts or any fields not described here. A custom card layout is only possible as a `cardTemplate` (section 8).
+- Do not add `id`, `origin`, learning progress, HTML, scripts or any fields not described here. A custom card layout is only possible as a `cardTemplate` (section 8). `handout.key`, card `key`s and `handout.version` are optional; add them when the handout may be updated later (section 9).
 
 ## 7. Output
 
@@ -178,13 +178,27 @@ Without a template, every card looks the same: the prompt, then the answer. With
 
 Use a template when the material has more structure than a prompt and an answer, or when typing, a blank or a choice suits it better than recalling the whole sentence. Otherwise leave it out.
 
-Limits of this version: only with `practiceMode: "sentence"`; the template cannot be changed after import; a handout with a template cannot be published, downloaded or updated from a file.
+Limits of this version: only with `practiceMode: "sentence"`. A handout with a template can be published like any other, and its template can be changed later by updating the handout from a file (section 9).
 
 **Before writing a `cardTemplate`, read [template.md](template.md).** That file is the full reference: where the template goes, its shape, how values bind, every building block (`Stack`, `Columns`, `Text`, `Callout`, `Badge`, `List`, `Speak`, `Reveal`, `Divider`, `TextInput`, `Cloze`, `Choice`, `Icon`, `Inline`, `Box`, `Examples`, `Table`, `Order`, `Record`), the rich-text marks, the colour palette, the validation rules, and how import errors are reported. Put the finished template in `handout.cardTemplate`; values that are not `zh` or `fr` go in each card's `fields`.
 
 For choosing an exercise and arranging the card, read [design.md](design.md). It maps familiar material (word lists, class notes, mistakes, transcripts) to working recipes, with complete importable examples. Choose the exercise for the skill being practised, then choose the components. A request for attractive or interactive cards is a request for a useful layout and practice, not for decorative labels or more instructions.
 
 Keep learner-facing copy short: the actual question, a helpful hint when needed, and a specific explanation after answering. Do not print component names, model names, JSON, rendering details or how the card was generated on the cards. In contrast to ordinary sentence practice, template answers use the exact comparison rules in template.md; never promise semantic grading, speech scoring or random exercise switching for templates.
+
+## 9. Updating a handout you made
+
+If the user may want to change the handout later, give it keys from the start, so you can send a new version yourself without the user downloading anything from Parole.
+
+- Give the handout its own `key` in `handout`, with the same format as a card key below. Make it globally unique, not just unique among your own handouts: a short readable part plus a random part of at least 8 letters and digits, for example `"edito-b1-u3-k7f2q9xm"`, or a UUID. Never use a plain name such as `"edito-b1-u3"`, which another handout may also use. Create it once, when you first make the handout, keep it in every new file, and never reuse it for a different handout.
+- Parole refuses a file whose handout key differs from the handout being updated, so a file never updates the wrong handout. A learner's library holds only one handout per key: a file whose handout key is already there cannot be imported as a new handout, only used to update that handout.
+- Give every card a `key`: 1–100 characters, letters, digits, `_`, `-` and `.`, starting with a letter or digit, unique in the handout (for example `"chat"`, `"u3-ex12"`). Never change a card's key afterwards: it is how Parole knows which card is which, and the learner's progress stays with it. Never give a removed card's key to a different card either: a key that comes back brings back the old card with its progress.
+- Put `"version": 1` in `handout`, and raise it by at least 1 every time you send a new file. Parole refuses a file whose version is not above the one it has. The top-level `"version": 1` next to `"format"` is the file format and always stays 1.
+- In a new file, everything else may change: the name, the text, `fields`, and the whole `cardTemplate`, including its fields and how the learner answers. Every card must still pass the template rules.
+- A card with a new key is added. A card whose key is missing from the file is kept, unless the user chooses **Replace contents** when uploading: then it leaves practice. If its key comes back later, the card returns with its progress.
+- A handout made with a template must always be updated with a file that contains its template. A handout made without one cannot gain one by an update.
+
+In Parole, the user updates it under the handout's **Edit → Download / update**.
 
 ## Examples
 
