@@ -38,9 +38,16 @@ The field names are fixed, whatever the languages are. `zh` always holds the lea
 | `fr` | targetLanguage | The sentence or passage being learned. Required. |
 | `group` | sourceLanguage | A short group name, such as a topic or lesson. Required, not empty. |
 | `note` | sourceLanguage | A short teaching note. Optional, but write one when there is something worth explaining. |
+| `priority` | — | How important the card is: a whole number from 0 to 100. Optional; a card without it counts as 50. |
 | `languages` | — | `{"sourceLanguage": "...", "targetLanguage": "..."}` on every card. |
 
 The handout's `name`, `description` and `tags` are also written in sourceLanguage.
+
+`priority` tells the learner what to practise first. In Parole, 75 or more is shown as high priority and below 40 as low. Learners can filter and sort a handout by it, and browsing goes from high to low. It does not change when a card comes up for review.
+
+- Write it only when the cards really differ in importance: high-frequency exam points or core sentence patterns around 80–90, extra or extension material around 20–30. Leave it out for ordinary cards.
+- Do not give every card a priority, and do not set them all to 100: if everything is high priority, nothing is.
+- When the material marks importance itself (exam frequency, stars, "must know"), follow it.
 
 ## 3. Practice modes
 
@@ -155,6 +162,7 @@ Exams (every prefix is also valid, such as `["exam"]` or `["exam","tcf"]`):
 - Every card is useful for learning the target language. No duplicates or near-duplicates.
 - The target language is correct and natural. Facts come only from the material; do not invent them.
 - Every card has non-empty `zh`, `fr` and `group`, and the same `languages` as the rest of the handout unless the user asked for a mix.
+- Any `priority` is a whole number from 0 to 100, and only cards that really stand out have one.
 - There are no placeholders, ellipses or empty values.
 - Do not add `id`, `origin`, learning progress, HTML, scripts or any fields not described here. A custom card layout is only possible as a `cardTemplate` (section 8).
 

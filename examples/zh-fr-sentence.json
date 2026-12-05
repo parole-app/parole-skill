@@ -21,6 +21,7 @@
       "fr": "L'appartement est-il toujours disponible ?",
       "group": "联系房东",
       "note": "toujours 在这里是“仍然”。口语也可以说 L'appartement est toujours disponible ? 用升调表示疑问。",
+      "priority": 80,
       "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
     },
     {
@@ -28,6 +29,7 @@
       "fr": "Est-ce que les charges sont comprises dans le loyer ?",
       "group": "房租和费用",
       "note": "les charges 指物业、水费等附加费用；“包水电”常说 charges comprises（CC），不包则是 hors charges（HC）。",
+      "priority": 85,
       "languages": { "sourceLanguage": "zh", "targetLanguage": "fr" }
     },
     {
