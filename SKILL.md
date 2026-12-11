@@ -164,7 +164,7 @@ Exams (every prefix is also valid, such as `["exam"]` or `["exam","tcf"]`):
 - Every card has non-empty `zh`, `fr` and `group`, and the same `languages` as the rest of the handout unless the user asked for a mix.
 - Any `priority` is a whole number from 0 to 100, and only cards that really stand out have one.
 - There are no placeholders, ellipses or empty values.
-- Do not add `id`, `origin`, learning progress, HTML, scripts or any fields not described here. A custom card layout is only possible as a `cardTemplate` (section 8). `handout.key`, card `key`s and `handout.version` are optional; add them when the handout may be updated later (section 9).
+- Do not add `id`, `origin`, learning progress, HTML, scripts or any fields not described here. A custom card layout is only possible as a `cardTemplate`, plus named `cardTemplates` when different cards need different layouts (section 8). `handout.key`, card `key`s and `handout.version` are optional; add them when the handout may be updated later (section 9).
 
 ## 7. Output
 
@@ -182,6 +182,8 @@ Limits of this version: only with `practiceMode: "sentence"`. A handout with a t
 
 **Before writing a `cardTemplate`, read [template.md](template.md).** That file is the full reference: where the template goes, its shape, how values bind, every building block (`Stack`, `Columns`, `Text`, `Callout`, `Badge`, `List`, `Speak`, `Reveal`, `Divider`, `TextInput`, `Cloze`, `Choice`, `Icon`, `Inline`, `Box`, `Examples`, `Table`, `Order`, `Record`), the rich-text marks, the colour palette, the validation rules, and how import errors are reported. Put the finished template in `handout.cardTemplate`; values that are not `zh` or `fr` go in each card's `fields`.
 
+**Different cards, different templates.** When one handout mixes kinds of practice, for example spelling words, ordering a sentence and choosing an expression, give it more than one template. `cardTemplate` stays the default. Add the others by name in `handout.cardTemplates`, and put `"template": "<name>"` on each card that uses one; a card without `template` uses `cardTemplate`. Up to 8 named templates; names are lowercase letters, digits, `_` and `-`, starting with a letter, up to 40 characters. Each card's `fields` follow its own template. `cardTemplates` always needs a `cardTemplate` beside it, and a card's `template` must name an entry of `cardTemplates`. Use several templates only when the material really needs different exercises; one template is simpler for the learner. Details are in template.md.
+
 For choosing an exercise and arranging the card, read [design.md](design.md). It maps familiar material (word lists, class notes, mistakes, transcripts) to working recipes, with complete importable examples. Choose the exercise for the skill being practised, then choose the components. A request for attractive or interactive cards is a request for a useful layout and practice, not for decorative labels or more instructions.
 
 Keep learner-facing copy short: the actual question, a helpful hint when needed, and a specific explanation after answering. Do not print component names, model names, JSON, rendering details or how the card was generated on the cards. In contrast to ordinary sentence practice, template answers use the exact comparison rules in template.md; never promise semantic grading, speech scoring or random exercise switching for templates.
@@ -197,6 +199,7 @@ If the user may want to change the handout later, give it keys from the start, s
 - In a new file, everything else may change: the name, the text, `fields`, and the whole `cardTemplate`, including its fields and how the learner answers. Every card must still pass the template rules.
 - A card with a new key is added. A card whose key is missing from the file is kept, unless the user chooses **Replace contents** when uploading: then it leaves practice. If its key comes back later, the card returns with its progress.
 - A handout made with a template must always be updated with a file that contains its template. A handout made without one cannot gain one by an update.
+- A handout with `cardTemplates` must always be updated with a file that also contains `cardTemplates`. A handout with only a `cardTemplate` may gain `cardTemplates` in an update. Each card's `template` in the new file decides which template it uses from then on; leaving it out moves the card to `cardTemplate`.
 
 In Parole, the user updates it under the handout's **Edit → Download / update**.
 
@@ -215,3 +218,4 @@ Complete examples are in the `examples` folder:
 - `examples/zh-fr-template-dictation.json`: listen and type a short sentence; replay, a hidden hint and optional recording on the back for self-comparison
 - `examples/zh-fr-template-contrast.json`: choose an expression for a specific situation; compare alternatives in a table after answering
 - `examples/zh-fr-template-context.json`: fill conjugation blanks in context, then read a card-specific explanation and example
+- `examples/zh-fr-template-mixed.json`: one handout with three kinds of card: spelling cards use the default `cardTemplate`, and other cards pick the named `order` or `choose` template from `cardTemplates`

@@ -11,6 +11,24 @@ Put `cardTemplate` inside `handout`. Values that are not `zh` or `fr` go in each
 "cards": [ { "zh": "...", "fr": "...", "group": "...", "languages": { ... }, "fields": { "gender": "阴性", "examples": ["...", "..."] } } ]
 ```
 
+## Several templates in one handout
+
+When different cards need different exercises, keep the default in `cardTemplate` and add more templates by name in `cardTemplates`. A card picks one with `template`; a card without `template` uses `cardTemplate`:
+
+```json
+"handout": { "...": "...", "practiceMode": "sentence", "cardTemplate": { ... }, "cardTemplates": { "order": { ... }, "choose": { ... } } },
+"cards": [
+  { "zh": "...", "fr": "...", "group": "...", "languages": { ... }, "fields": { "gender": "阴性" } },
+  { "zh": "...", "fr": "...", "group": "...", "languages": { ... }, "template": "order", "fields": { "chunks": ["...", "..."] } }
+]
+```
+
+- `cardTemplates` holds 1 to 8 templates. Each name is lowercase letters, digits, `_` and `-`, starts with a letter and is up to 40 characters.
+- Every named template is a complete template, with the same shape and rules as `cardTemplate`.
+- `cardTemplates` is only allowed next to a `cardTemplate`, and a card's `template` is only allowed when the handout has `cardTemplates`.
+- A card's `template` must name an entry of `cardTemplates`. Its `fields` and required values follow that template, not the default.
+- Import errors for a named template use paths like `/handout/cardTemplates/order/front/...`; a card that names a missing template is reported at `/cards/<index>/template`.
+
 ## The template
 
 ```json
@@ -89,4 +107,4 @@ Anything malformed (unpaired marks, a colour outside the palette, colour inside 
 
 When the user imports the file, Parole checks the template with the same rules as its server and shows a preview of the first card. If something is wrong, it lists each problem as a JSON path and a reason, for example `/handout/cardTemplate/front/elements/meaning/props/value: shows the answer on the front`. When the user sends you such a list, fix exactly those places and return the whole file again.
 
-See `examples/zh-fr-template.json`, `examples/zh-fr-template-word.json`, `examples/zh-fr-template-conjugation.json`, `examples/zh-fr-template-order.json` and `examples/en-fr-template-cloze.json` for complete handouts with a template.
+See `examples/zh-fr-template.json`, `examples/zh-fr-template-word.json`, `examples/zh-fr-template-conjugation.json`, `examples/zh-fr-template-order.json` and `examples/en-fr-template-cloze.json` for complete handouts with a template, and `examples/zh-fr-template-mixed.json` for one with several templates.
