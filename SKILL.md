@@ -94,10 +94,10 @@ The learner reads or listens to `fr`, then sees `zh` as the translation and `not
 
 ### 4.1 Review algorithm (`scheduler`)
 
-Parole schedules each card's next review from how well the learner did. A handout uses one of two algorithms:
+Parole schedules each card's next review from how well the learner did. A handout uses one of two settings:
 
-- **System default** (leave `scheduler` out): a modified SM-2. Each card has an ease factor (2.5 to start, kept between 1.3 and 3.5) that grows or shrinks with the learner's score (1–10). Intervals grow with each success, up to 365 days; a forgotten card comes back after 10 minutes and a weak one the next day.
-- **FSRS**: a modern algorithm that models each card's memory and schedules it so the learner still remembers it with a chosen probability. The learner rates each card as forgot, hard, good or easy (忘了, 困难, 记得, 轻松).
+- **System default** (leave `scheduler` out): for `sentence` and `listening` handouts, FSRS with a 90% target retention, rated from the learner's usual 1–10 score (1–3 forgot, 4–5 hard, 6–8 good, 9–10 easy). The learner keeps the ten score buttons. `dialogue` and `argument` handouts keep Parole's own rule: an ease factor that grows or shrinks with the 1–10 score, with intervals up to 365 days.
+- **FSRS chosen at import**: the same FSRS, with a retention the user picks. The learner rates each card with four buttons instead: forgot, hard, good or easy (忘了, 困难, 记得, 轻松).
 
 ```json
 "scheduler": { "type": "fsrs", "retention": 0.9 }
@@ -106,7 +106,7 @@ Parole schedules each card's next review from how well the learner did. A handou
 - `type` is always `"fsrs"`. `retention` is the target probability of remembering a card when it comes up: exactly `0.8`, `0.85`, `0.9` (recommended) or `0.95`. Higher means more frequent reviews and more work.
 - Only with `practiceMode` `sentence` or `listening`.
 - It cannot be changed after import.
-- **Add `scheduler` only when the user asks for it**, for example "use FSRS" or "I want to remember these for an exam". The algorithm is the learner's choice, not something to decide from the material. If they ask for FSRS without a retention, use `0.9`.
+- **Add `scheduler` only when the user asks for it**, for example "use FSRS with four rating buttons" or "I want to remember these at 95%". The setting is the learner's choice, not something to decide from the material. If they ask for FSRS without a retention, use `0.9`.
 
 ### 4.2 Category and tags
 
