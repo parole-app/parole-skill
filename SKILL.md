@@ -13,7 +13,7 @@ Find out three things. Ask only for what is missing, in one short message:
 
 1. **Material or topic.** Text, a document, a list, a transcript, or a topic such as "ordering in a restaurant, A2".
 2. **Languages.** The language the learner knows (`sourceLanguage`) and the language they are learning (`targetLanguage`). If the user does not say, use the default pair they gave you with this Skill; if there is none, use Chinese → French (`zh` → `fr`).
-3. **Practice mode.** `sentence` or `listening` (see section 3). If the user does not say, choose from the material: separate sentences or expressions → `sentence`; articles, dialogues or transcripts → `listening`.
+3. **Practice mode.** `sentence` or `listening` (see section 3). If the user does not say, choose from the material: separate sentences or expressions → `sentence`; articles, dialogues or transcripts → `listening`. Both are the same practice in Parole; the mode only sets where each card opens.
 
 Supported language codes, and the only ones you may use:
 
@@ -51,9 +51,11 @@ The handout's `name`, `description` and `tags` are also written in sourceLanguag
 
 ## 3. Practice modes
 
+`sentence` and `listening` handouts are one practice in Parole. On every card the learner can switch at any time between Write (type the target language from `zh`), Speak (say it), Fill in (only when the card has blanks), Listen (hear `fr`, then see it) and Read (read `fr` with `zh` and `note`). Progress is shared, and Parole remembers the learner's last choice for each handout. The mode only sets where a card opens: `sentence` opens on Write, `listening` opens on Read. So choose by the size of each card: short sentences the learner can reproduce → `sentence`; passages too long to write out → `listening`.
+
 ### `sentence`: one sentence or expression per card
 
-The learner sees `zh` and says or types it in the target language. Parole compares the answer with `fr` and accepts other correct wordings, so `fr` is one good answer, not the only one.
+The card opens on Write: the learner sees `zh` and types or says it in the target language. Parole compares the answer with `fr` and accepts other correct wordings, so `fr` is one good answer, not the only one.
 
 - One idea per card: a sentence or a fixed expression, usually 4–20 words. Split long sentences.
 - `zh` gives the meaning naturally, not word for word. When the meaning alone is ambiguous, add the context in brackets, such as the situation, who is speaking or the register: `（对房东，礼貌）我想问一下房租包不包括水电。`
@@ -61,9 +63,9 @@ The learner sees `zh` and says or types it in the target language. Parole compar
 - `note` explains what is worth learning in one to three sentences: a structure, a collocation, a register difference or a common mistake. Do not repeat the translation.
 - Prefer sentences the learner can reuse in real life over rare words or textbook-only sentences.
 
-### `listening`: one passage per card (reading & listening)
+### `listening`: one passage per card
 
-The learner reads or listens to `fr`, then sees `zh` as the translation and `note` as the handout notes.
+The card opens on Read: the learner reads or listens to `fr`, then sees `zh` as the translation and `note` as the handout notes.
 
 - `fr` is a complete passage that makes sense on its own, usually 40–250 words: a paragraph, a short dialogue or a short news item. Keep the original wording when the material is authentic.
 - `zh` is a complete, faithful translation of the passage, not a summary.
