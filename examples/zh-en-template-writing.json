@@ -242,7 +242,7 @@
     },
     {
       "key": "sample-en-writing-2",
-      "zh": "请在纸上或笔记中写一封简短英文邮件。告诉客户你周四要出差，询问能否改到周五上午十点，并请对方在不方便时另提时间。写完后翻面看范例。",
+      "zh": "请写一封简短的英文邮件。告诉客户你周四要出差，询问能否改到周五上午十点，并请对方在不方便时另提时间。写完后翻面看范例。",
       "fr": "Hi Sam,\n\nI’ll be travelling on Thursday. Could we move our meeting to Friday at 10 a.m.? If that doesn’t work for you, please suggest another time.\n\nBest,\nAlex",
       "languages": {
         "sourceLanguage": "zh",
