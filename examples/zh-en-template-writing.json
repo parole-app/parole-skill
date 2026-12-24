@@ -1,0 +1,258 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "写一封改期邮件",
+    "key": "sample-en-writing",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "language": "en",
+      "name": "选择合适的措辞",
+      "fields": [
+        {
+          "id": "cue",
+          "label": "题目",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "参考答案",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "why",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "options",
+          "label": "选项",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "cue",
+              "pick"
+            ]
+          },
+          "cue": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              }
+            },
+            "children": []
+          },
+          "pick": {
+            "type": "Choice",
+            "props": {
+              "options": {
+                "$state": "/card/options"
+              },
+              "answer": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "why"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "听示范"
+            },
+            "children": []
+          },
+          "why": {
+            "type": "Callout",
+            "props": {
+              "title": "解析",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/why"
+              }
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    "cardTemplates": {
+      "compose": {
+        "format": "parole-card-template",
+        "version": 1,
+        "language": "en",
+        "name": "写作范例",
+        "fields": [
+          {
+            "id": "cue",
+            "label": "题目",
+            "type": "text",
+            "required": true,
+            "source": "zh"
+          },
+          {
+            "id": "answer",
+            "label": "参考答案",
+            "type": "text",
+            "required": true,
+            "source": "fr"
+          },
+          {
+            "id": "why",
+            "label": "讲解",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "front": {
+          "root": "root",
+          "elements": {
+            "root": {
+              "type": "Stack",
+              "props": {
+                "gap": "md"
+              },
+              "children": [
+                "cue"
+              ]
+            },
+            "cue": {
+              "type": "Text",
+              "props": {
+                "value": {
+                  "$state": "/card/cue"
+                }
+              },
+              "children": []
+            }
+          }
+        },
+        "back": {
+          "root": "root",
+          "elements": {
+            "root": {
+              "type": "Stack",
+              "props": {
+                "gap": "md"
+              },
+              "children": [
+                "answer",
+                "audio",
+                "why"
+              ]
+            },
+            "answer": {
+              "type": "Text",
+              "props": {
+                "value": {
+                  "$state": "/card/answer"
+                }
+              },
+              "children": []
+            },
+            "audio": {
+              "type": "Speak",
+              "props": {
+                "value": {
+                  "$state": "/card/answer"
+                },
+                "label": "听示范"
+              },
+              "children": []
+            },
+            "why": {
+              "type": "Callout",
+              "props": {
+                "title": "为什么这样说",
+                "tone": "tip",
+                "value": {
+                  "$state": "/card/why"
+                }
+              },
+              "children": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-en-writing-1",
+      "zh": "你第一次联系客户。哪一句既礼貌地请求改期，又明确提出了新的时间？",
+      "fr": "Could we move our meeting to Friday at ten?",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "Could we 给对方留出选择空间。直接宣布时间已改会让客户以为你已经替他做了决定。",
+        "options": [
+          "Our meeting is now on Friday at ten.",
+          "Could we find another time?",
+          "Could we move our meeting to Friday at ten?"
+        ]
+      },
+      "group": "写一封改期邮件"
+    },
+    {
+      "key": "sample-en-writing-2",
+      "zh": "请在纸上或笔记中写一封简短英文邮件。告诉客户你周四要出差，询问能否改到周五上午十点，并请对方在不方便时另提时间。写完后翻面看范例。",
+      "fr": "Hi Sam,\n\nI’ll be travelling on Thursday. Could we move our meeting to Friday at 10 a.m.? If that doesn’t work for you, please suggest another time.\n\nBest,\nAlex",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "第一句解释改期原因。第二句给出具体时间，末句用 If 为客户保留另约时间的选择。"
+      },
+      "template": "compose",
+      "group": "写一封改期邮件"
+    }
+  ]
+}

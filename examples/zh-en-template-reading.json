@@ -1,0 +1,163 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "读懂短文中的关键信息",
+    "key": "sample-en-reading",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "language": "en",
+      "name": "根据短文选择",
+      "fields": [
+        {
+          "id": "cue",
+          "label": "题目",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "参考答案",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "why",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "options",
+          "label": "选项",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "cue",
+              "pick"
+            ]
+          },
+          "cue": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              }
+            },
+            "children": []
+          },
+          "pick": {
+            "type": "Choice",
+            "props": {
+              "options": {
+                "$state": "/card/options"
+              },
+              "answer": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "why"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "听示范"
+            },
+            "children": []
+          },
+          "why": {
+            "type": "Callout",
+            "props": {
+              "title": "解析",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/why"
+              }
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-en-reading-1",
+      "zh": "A network of nerves runs along a turtle’s shell. These nerves detect changes in pressure.\n\n第二句中的 These nerves 指什么？",
+      "fr": "the nerves along the shell",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "第一句的 a network of nerves 提到了分布在龟壳上的神经。These nerves 沿用了 nerves，龟壳只说明位置。",
+        "options": [
+          "the turtle’s shell",
+          "the nerves along the shell",
+          "changes in pressure"
+        ]
+      },
+      "group": "读懂短文中的关键信息"
+    },
+    {
+      "key": "sample-en-reading-2",
+      "zh": "The library will close for repairs on Monday. The outdoor book drop will remain open.\n\n哪一句准确概括了通知？",
+      "fr": "You can still return books outside on Monday.",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "remain open 表示继续开放。周一闭馆维修，但室外还书箱仍能使用。",
+        "options": [
+          "You can still return books outside on Monday.",
+          "All returns must wait until Tuesday.",
+          "The library will reopen on Monday."
+        ]
+      },
+      "group": "读懂短文中的关键信息"
+    }
+  ]
+}

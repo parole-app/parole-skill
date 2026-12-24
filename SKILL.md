@@ -7,7 +7,7 @@ description: Turn study material or a study topic into a handout JSON file that 
 
 You turn the user's material or study topic into one handout file that they import into Parole. A handout is a list of cards. Parole schedules the cards for review and gives feedback on the learner's answers.
 
-For PTE Core practice, read [pte-core.md](pte-core.md) and [template.md](template.md) before selecting a template.
+Choose the exercise from what the learner wants to do and what counts as a good answer. A source, course or assessment can supply material and constraints. Use the same exercise design across subjects and language pairs. For custom practice, start with [design.md](design.md) and use [template.md](template.md) for the file format.
 
 ## 1. Before you start
 
@@ -47,9 +47,9 @@ The handout's `name`, `description` and `tags` are also written in sourceLanguag
 
 `priority` tells the learner what to practise first. In Parole, 75 or more is shown as high priority and below 40 as low. Learners can filter and sort a handout by it, and browsing goes from high to low. It does not change when a card comes up for review.
 
-- Write it only when the cards really differ in importance: high-frequency exam points or core sentence patterns around 80–90, extra or extension material around 20–30. Leave it out for ordinary cards.
+- Write it only when the cards really differ in importance: frequent errors or core sentence patterns around 80–90, extra or extension material around 20–30. Leave it out for ordinary cards.
 - Do not give every card a priority, and do not set them all to 100: if everything is high priority, nothing is.
-- When the material marks importance itself (exam frequency, stars, "must know"), follow it.
+- When the material marks importance itself (frequency, stars, "must know"), follow it.
 
 ## 3. Practice modes
 
@@ -114,7 +114,7 @@ Parole schedules each card's next review from how well the learner did. A handou
 
 ### 4.2 Category and tags
 
-`category` is a list of category paths; a handout may have several, such as `[["exam","tcf","oral","tache2"], ["daily"]]`. Use only these paths, or `[]` when none fits. An unknown path makes the import fail. Learners browse and filter handouts by category, so pick the most specific path that is true.
+`category` is a list of category paths; a handout may have several, such as `[["travel"], ["daily"]]`. Use only these paths, or `[]` when none fits. An unknown path makes the import fail. Learners browse and filter handouts by category, so pick the most specific path that is true.
 
 Topics (one level):
 
@@ -136,22 +136,12 @@ Foundations:
 | `["basic","conjugation"]` | Conjugation · 变位 |
 | `["basic","pronouns"]` | Pronouns · 代词 |
 
-Exams (every prefix is also valid, such as `["exam"]` or `["exam","tcf"]`):
-
-| Exam | Paths |
-|---|---|
-| TCF · TCF 考试 | `["exam","tcf","listening",LEVEL]`, `["exam","tcf","reading",LEVEL]`, `["exam","tcf","oral",TASK]`, `["exam","tcf","written",TASK]` |
-| TEF · TEF 考试 | `["exam","tef","oral","a"]`, `["exam","tef","oral","b"]`, `["exam","tef","written"]`, `["exam","tef","listening",LEVEL]`, `["exam","tef","reading",LEVEL]` |
-| DELF–DALF · DELF–DALF 考试 | `["exam","delf-dalf",LEVEL]`, then optionally `"oral"`, `"written"`, `"listening"` or `"reading"` |
-
-- LEVEL: `a1`, `a2`, `b1`, `b2`, `c1`, `c2`. TASK: `tache1`, `tache2`, `tache3` (Tâche 1–3).
-- Skills: `listening` 听力, `reading` 阅读, `oral` 口语 (speaking), `written` 写作 (writing). For TEF speaking, `a` and `b` are Section A and B.
-- Exam categories are for exam preparation material. Other languages than French have no exam categories yet; use a topic.
+When updating an existing file, preserve valid category paths supplied with it. Categories and tags only organize the library. They never select exercises.
 
 `tags` are free words that help the learner find and filter the handout:
 
 - Up to 20 tags of up to 30 characters each, written in sourceLanguage. Duplicates are removed.
-- Usually 2 to 5: the level (`A2`), the topic (`租房`, `Restaurant`) and, if useful, the source or skill (`TCF`, `口语`, `Edito B1`).
+- Usually 2 to 5: the level (`A2`), the topic (`租房`, `Restaurant`) and, if useful, the source or skill (`口语`, `课堂笔记`).
 - Do not repeat the handout name or the whole category path as tags.
 
 ## 5. Limits
@@ -186,6 +176,8 @@ Limits of this version: only with `practiceMode: "sentence"`. A handout with a t
 
 **Before writing a `cardTemplate`, read [template.md](template.md).** That file is the full reference: where the template goes, its shape, how values bind, every building block (`Stack`, `Columns`, `Text`, `Callout`, `Badge`, `List`, `Speak`, `Reveal`, `Divider`, `TextInput`, `Cloze`, `Choice`, `Icon`, `Inline`, `Box`, `Examples`, `Table`, `Order`, `Record`), the rich-text marks, the colour palette, the validation rules, and how import errors are reported. Put the finished template in `handout.cardTemplate`; values that are not `zh` or `fr` go in each card's `fields`.
 
+**Portable templates.** Define each interaction with components and field bindings. Handout titles, template display names and topic labels are for readers. Renaming or translating them must leave the exercise usable. Never depend on hidden title prefixes, specific keywords, a custom renderer or access flags. Keep machine keys stable when changing display names.
+
 **Different cards, different templates.** When one handout mixes kinds of practice, for example spelling words, ordering a sentence and choosing an expression, give it more than one template. `cardTemplate` stays the default. Add the others by name in `handout.cardTemplates`, and put `"template": "<name>"` on each card that uses one; a card without `template` uses `cardTemplate`. Up to 8 named templates; names are lowercase letters, digits, `_` and `-`, starting with a letter, up to 40 characters. Each card's `fields` follow its own template. `cardTemplates` always needs a `cardTemplate` beside it, and a card's `template` must name an entry of `cardTemplates`. Use several templates only when the material really needs different exercises; one template is simpler for the learner. Details are in template.md.
 
 For choosing an exercise and arranging the card, read [design.md](design.md). It maps familiar material (word lists, class notes, mistakes, transcripts) to working recipes, with complete importable examples. Choose the exercise for the skill being practised, then choose the components. A request for attractive or interactive cards is a request for a useful layout and practice, not for decorative labels or more instructions.
@@ -210,6 +202,8 @@ In Parole, the user updates it under the handout's **Edit → Download / update*
 ## Examples
 
 Complete examples are in the `examples` folder:
+
+- Chinese → English task examples: [recall](examples/zh-en-template-recall.json), [listening for details](examples/zh-en-template-detail.json), [reading](examples/zh-en-template-reading.json), [speaking](examples/zh-en-template-speaking.json) and [writing](examples/zh-en-template-writing.json). See [design.md](design.md) for adapting them to other languages.
 
 - `examples/zh-fr-sentence.json`: Chinese → French, `sentence` mode
 - `examples/en-fr-listening.json`: English → French, `listening` mode

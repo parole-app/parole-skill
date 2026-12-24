@@ -1,0 +1,145 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "旅行中的常用搭配",
+    "key": "sample-en-recall",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "language": "en",
+      "name": "补全短语",
+      "fields": [
+        {
+          "id": "cue",
+          "label": "题目",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "参考答案",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "why",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "cue",
+              "input"
+            ]
+          },
+          "cue": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              }
+            },
+            "children": []
+          },
+          "input": {
+            "type": "TextInput",
+            "props": {
+              "answer": {
+                "$state": "/card/answer"
+              },
+              "placeholder": "输入缺少的单词"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "why"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "听示范"
+            },
+            "children": []
+          },
+          "why": {
+            "type": "Callout",
+            "props": {
+              "title": "为什么这样说",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/why"
+              }
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-en-recall-1",
+      "zh": "预订房间。I’d like to ____ a room for two nights.（b 开头，4 个字母）",
+      "fr": "book",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "book a room 表示预订房间。预订车票也可以说 book a ticket。"
+      },
+      "group": "旅行中的常用搭配"
+    },
+    {
+      "key": "sample-en-recall-2",
+      "zh": "赶上末班车。We ran to ____ the last bus.（c 开头，5 个字母）",
+      "fr": "catch",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "catch the last bus 强调赶上车。错过末班车可以说 miss the last bus。"
+      },
+      "group": "旅行中的常用搭配"
+    }
+  ]
+}

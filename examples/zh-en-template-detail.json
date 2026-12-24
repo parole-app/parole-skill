@@ -1,0 +1,164 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "听清预约信息",
+    "key": "sample-en-detail",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "language": "en",
+      "name": "听句补词",
+      "fields": [
+        {
+          "id": "cue",
+          "label": "题目",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "参考答案",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "why",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "audio",
+          "label": "听力原文",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "cue",
+              "play",
+              "input"
+            ]
+          },
+          "cue": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              }
+            },
+            "children": []
+          },
+          "play": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/audio"
+              },
+              "label": "听完整句"
+            },
+            "children": []
+          },
+          "input": {
+            "type": "TextInput",
+            "props": {
+              "answer": {
+                "$state": "/card/answer"
+              },
+              "placeholder": "输入缺少的单词"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "why"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/audio"
+              },
+              "label": "重听原句"
+            },
+            "children": []
+          },
+          "why": {
+            "type": "Callout",
+            "props": {
+              "title": "原句与听辨提示",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/why"
+              }
+            },
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-en-detail-1",
+      "zh": "听录音，补全星期几。Your appointment is on ____ morning.",
+      "fr": "Thursday",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "Your appointment is on Thursday morning.\nThursday 是星期四，注意开头的 th 音。Tuesday 是星期二。",
+        "audio": "Your appointment is on Thursday morning."
+      },
+      "group": "听清预约信息"
+    },
+    {
+      "key": "sample-en-detail-2",
+      "zh": "听录音，用英文单词补全分钟数。Please arrive ____ minutes early.",
+      "fr": "fifteen",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "Please arrive fifteen minutes early.\nfifteen 是十五，留意结尾的 n 音。fifty 表示五十。",
+        "audio": "Please arrive fifteen minutes early."
+      },
+      "group": "听清预约信息"
+    }
+  ]
+}

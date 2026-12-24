@@ -21,6 +21,20 @@ Pick one answer mechanism per handout: one template governs every card. Vary the
 
 For an open-ended spoken answer, omit the answer block and let the learner flip and rate recall. Do not squeeze several acceptable phrasings into an exactly graded `TextInput`. A conjugation overview is self-rated; for scoring an individual form, use the context-blank recipe instead.
 
+## Adapt a task across languages
+
+Keep the action and feedback when changing subject or language. Set the template language to the target language. Localize prompts, labels, hints and explanations for the learner. Rebuild word counts, spelling cues, distractors and word order for the new language. The storage keys `zh` and `fr` still mean prompt and answer.
+
+| Learning goal | Front | Feedback on the back | Working example |
+|---|---|---|---|
+| Recall a word or collocation | Give a short context with a gap and enough information for one spelling. Use `TextInput`. | Restore the phrase and explain its use. | [Contextual recall](examples/zh-en-template-recall.json) |
+| Catch a spoken detail | Play the full sentence via `Speak`. Show a gap for just the missing detail. Use `TextInput` for an exact word. | Give the word, full transcript and the contrast that matters. | [Listening for details](examples/zh-en-template-detail.json) |
+| Understand a passage | Show the passage and ask one direct question via `Choice`. Reuse for references, inference, connectors or choosing a summary. | Quote the evidence and explain how it rules out a plausible alternative. | [Reading for meaning](examples/zh-en-template-reading.json) |
+| Speak from a situation or data | Set a role and goal or show a small `Table`. Offer `Record` for a short response. | Give one model with `Speak` and explain a useful phrase or comparison. | [Speaking from prompts](examples/zh-en-template-speaking.json) |
+| Compose a message or summarize | For a precise subskill, choose a phrase in context. For free composition, supply a brief and let the learner draft separately before revealing a model. | Explain a specific wording choice and how it serves the audience or captures the main point. | [Guided writing](examples/zh-en-template-writing.json) |
+
+A prompt with several valid responses should not require one exact string. If the learner wants automatic feedback, isolate a decision that can be checked, such as which summary preserves the original claim. For open tasks, explain the model with evidence. Avoid asking learners to invent their own marking criteria. Standard templates provide local recording and model answers, with no built-in draft editor, AI review or speech score.
+
 ## Build a visual hierarchy
 
 - Front: put the actual question in the centre or at the start; one clear task per card. Keep hints behind `Reveal`. A short specific hint is better than repeating the question.

@@ -1,0 +1,276 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "在工作中沟通",
+    "key": "sample-en-speaking",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "format": "parole-card-template",
+      "version": 1,
+      "language": "en",
+      "name": "情景回应",
+      "fields": [
+        {
+          "id": "cue",
+          "label": "题目",
+          "type": "text",
+          "required": true,
+          "source": "zh"
+        },
+        {
+          "id": "answer",
+          "label": "参考答案",
+          "type": "text",
+          "required": true,
+          "source": "fr"
+        },
+        {
+          "id": "why",
+          "label": "讲解",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "front": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "cue",
+              "take"
+            ]
+          },
+          "cue": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              }
+            },
+            "children": []
+          },
+          "take": {
+            "type": "Record",
+            "props": {
+              "maxSeconds": "30",
+              "label": "录下回答"
+            },
+            "children": []
+          }
+        }
+      },
+      "back": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "Stack",
+            "props": {
+              "gap": "md"
+            },
+            "children": [
+              "answer",
+              "audio",
+              "why"
+            ]
+          },
+          "answer": {
+            "type": "Text",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "children": []
+          },
+          "audio": {
+            "type": "Speak",
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "label": "听示范"
+            },
+            "children": []
+          },
+          "why": {
+            "type": "Callout",
+            "props": {
+              "title": "为什么这样说",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/why"
+              }
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    "cardTemplates": {
+      "compare": {
+        "format": "parole-card-template",
+        "version": 1,
+        "language": "en",
+        "name": "比较数据",
+        "fields": [
+          {
+            "id": "cue",
+            "label": "题目",
+            "type": "text",
+            "required": true,
+            "source": "zh"
+          },
+          {
+            "id": "answer",
+            "label": "参考答案",
+            "type": "text",
+            "required": true,
+            "source": "fr"
+          },
+          {
+            "id": "why",
+            "label": "讲解",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "rows",
+            "label": "数据",
+            "type": "list",
+            "required": true
+          }
+        ],
+        "front": {
+          "root": "root",
+          "elements": {
+            "root": {
+              "type": "Stack",
+              "props": {
+                "gap": "md"
+              },
+              "children": [
+                "cue",
+                "data",
+                "take"
+              ]
+            },
+            "cue": {
+              "type": "Text",
+              "props": {
+                "value": {
+                  "$state": "/card/cue"
+                }
+              },
+              "children": []
+            },
+            "data": {
+              "type": "Table",
+              "props": {
+                "rows": {
+                  "$state": "/card/rows"
+                },
+                "header": true,
+                "striped": true
+              },
+              "children": []
+            },
+            "take": {
+              "type": "Record",
+              "props": {
+                "maxSeconds": "30",
+                "label": "录下回答"
+              },
+              "children": []
+            }
+          }
+        },
+        "back": {
+          "root": "root",
+          "elements": {
+            "root": {
+              "type": "Stack",
+              "props": {
+                "gap": "md"
+              },
+              "children": [
+                "answer",
+                "audio",
+                "why"
+              ]
+            },
+            "answer": {
+              "type": "Text",
+              "props": {
+                "value": {
+                  "$state": "/card/answer"
+                }
+              },
+              "children": []
+            },
+            "audio": {
+              "type": "Speak",
+              "props": {
+                "value": {
+                  "$state": "/card/answer"
+                },
+                "label": "听示范"
+              },
+              "children": []
+            },
+            "why": {
+              "type": "Callout",
+              "props": {
+                "title": "为什么这样说",
+                "tone": "tip",
+                "value": {
+                  "$state": "/card/why"
+                }
+              },
+              "children": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-en-speaking-1",
+      "zh": "同事邀请你周二开会，但你当天出差。用英语说明原因，提议改到周三。",
+      "fr": "I’ll be away on Tuesday. Could we meet on Wednesday instead?",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "用 Could we 提出建议，instead 表明周三是替代时间。"
+      },
+      "group": "在工作中沟通"
+    },
+    {
+      "key": "sample-en-speaking-2",
+      "zh": "用英语告诉同事哪一天来访人数最多，比周一多多少人。",
+      "fr": "Wednesday was the busiest day. We had twelve more visitors than on Monday.",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "why": "周三 30 人，周一 18 人，相差 12 人。用 twelve more visitors than 表达差值。",
+        "rows": [
+          "星期|来访人数",
+          "周一|18",
+          "周二|24",
+          "周三|30"
+        ]
+      },
+      "template": "compare",
+      "group": "在工作中沟通"
+    }
+  ]
+}
