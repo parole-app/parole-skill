@@ -1,0 +1,165 @@
+{
+  "format": "parole-handout",
+  "version": 1,
+  "handout": {
+    "name": "PTE Core · 邮件写作 · 示例",
+    "key": "sample-pte-email",
+    "practiceMode": "sentence",
+    "cardTemplate": {
+      "back": {
+        "elements": {
+          "n0": {
+            "children": [],
+            "props": {
+              "value": {
+                "$state": "/card/answer"
+              },
+              "variant": "body"
+            },
+            "type": "Text"
+          },
+          "n1": {
+            "children": [],
+            "props": {
+              "label": "听英文",
+              "value": {
+                "$state": "/card/answer"
+              }
+            },
+            "type": "Speak"
+          },
+          "n2": {
+            "children": [],
+            "props": {
+              "title": "复盘",
+              "tone": "tip",
+              "value": {
+                "$state": "/card/tip"
+              }
+            },
+            "type": "Callout"
+          },
+          "root": {
+            "children": [
+              "n0",
+              "n1",
+              "n2"
+            ],
+            "props": {
+              "gap": "md"
+            },
+            "type": "Stack"
+          }
+        },
+        "root": "root"
+      },
+      "fields": [
+        {
+          "id": "cue",
+          "label": "提示",
+          "required": true,
+          "source": "zh",
+          "type": "text"
+        },
+        {
+          "id": "answer",
+          "label": "英文",
+          "required": true,
+          "source": "fr",
+          "type": "text"
+        },
+        {
+          "id": "tip",
+          "label": "复盘",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "id": "topic",
+          "label": "主题",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "id": "instruction",
+          "label": "练法",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "format": "parole-card-template",
+      "front": {
+        "elements": {
+          "n0": {
+            "children": [],
+            "props": {
+              "tone": "accent",
+              "value": {
+                "$state": "/card/topic"
+              }
+            },
+            "type": "Badge"
+          },
+          "n1": {
+            "children": [],
+            "props": {
+              "value": {
+                "$state": "/card/instruction"
+              },
+              "variant": "subtitle"
+            },
+            "type": "Text"
+          },
+          "n2": {
+            "children": [],
+            "props": {
+              "value": {
+                "$state": "/card/cue"
+              },
+              "variant": "body"
+            },
+            "type": "Text"
+          },
+          "root": {
+            "children": [
+              "n0",
+              "n1",
+              "n2"
+            ],
+            "props": {
+              "gap": "md"
+            },
+            "type": "Stack"
+          }
+        },
+        "root": "root"
+      },
+      "language": "en",
+      "name": "PTE Core · 邮件写作",
+      "version": 1
+    }
+  },
+  "cards": [
+    {
+      "key": "sample-pte-email-1",
+      "zh": "找回遗失的包 · 向餐厅经理说明昨晚的用餐位置 / 描述背包和里面的东西 / 约定联系及领取方式",
+      "fr": "Dear Manager, I had dinner with three friends at your restaurant yesterday evening. We sat at the round table by the front window and left shortly after seven. I think I left my bag under my chair. It's a small black backpack with a pink logo on the front. Inside you'll find a folded yellow jacket, an umbrella and a notebook with my name on the cover. Could you check your lost and found and reply to this email if the bag turns up? I can come by after work tomorrow to collect it. Kind regards, Alex",
+      "group": "邮件实作 · 请求与确认 · 整封写作",
+      "note": "先让经理定位桌子，再给出只有失主知道的包内细节。 自查：向餐厅经理说明昨晚的用餐位置 / 描述背包和里面的东西 / 约定联系及领取方式",
+      "languages": {
+        "sourceLanguage": "zh",
+        "targetLanguage": "en"
+      },
+      "fields": {
+        "tip": "先让经理定位桌子，再给出只有失主知道的包内细节。 自查：向餐厅经理说明昨晚的用餐位置 / 描述背包和里面的东西 / 约定联系及领取方式",
+        "topic": "请求与确认 · 整封写作",
+        "instruction": "围绕三项要求写一封英文邮件，再对照范例检查遗漏"
+      },
+      "categoryPath": [
+        "邮件实作",
+        "请求与确认",
+        "整封写作"
+      ]
+    }
+  ]
+}

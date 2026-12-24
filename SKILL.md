@@ -7,6 +7,8 @@ description: Turn study material or a study topic into a handout JSON file that 
 
 You turn the user's material or study topic into one handout file that they import into Parole. A handout is a list of cards. Parole schedules the cards for review and gives feedback on the learner's answers.
 
+For PTE Core practice, read [pte-core.md](pte-core.md) and [template.md](template.md) before selecting a template.
+
 ## 1. Before you start
 
 Find out three things. Ask only for what is missing, in one short message:
